@@ -13,11 +13,11 @@ export default defineConfig({
     //   staticDir: 'dist',
     //   routes,
     // }),
-    // vitePluginSitemap({
-    //   baseUrl: 'https://server.dammyskitchen.co.uk',
-    //   routes,
-    //   generateRobotsTxt: true,
-    // }),
+    vitePluginSitemap({
+      baseUrl: 'https://server.dammyskitchen.co.uk',
+      routes,
+      generateRobotsTxt: true,
+    }),
     createHtmlPlugin({
       minify: true,
       inject: {
@@ -31,8 +31,10 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ['react', 'react-dom', 'react-router-dom'],
+        manualChunks(id) {
+          if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
+            return 'react-vendor';
+          }
         },
       },
     },
